@@ -1,0 +1,1 @@
+export async function onRequest({request,next}){const u=new URL(request.url);if(u.hostname==='romai-para.pages.dev'){u.hostname='romaiparaporibar.pages.dev';return Response.redirect(u.toString(),301)}return next()}
