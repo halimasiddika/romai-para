@@ -1,0 +1,8 @@
+name = "romai-para"
+pages_build_output_dir = "."
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "romai-para-db"
+database_id = "e3768356-fef1-4c6f-a489-b9bdf6dd1049"
