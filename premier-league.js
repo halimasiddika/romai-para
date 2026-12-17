@@ -17,3 +17,5 @@ if(target)target.parentNode.insertBefore(box,target);else document.body.appendCh
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.muted=true;var p=e.target.play();if(p)p.catch(function(){});}else e.target.pause();});},{threshold:0.4});
 box.querySelectorAll('video.pl-video').forEach(function(v){io.observe(v);});
 })();
+var st=document.createElement('style');st.textContent='.vwrap{max-width:560px;margin:0 auto 18px}.vwrap video{height:auto!important;border-radius:14px}.vwrap iframe{display:none}';document.head.appendChild(st);
+var st2=document.createElement('style');st2.textContent='iframe[title="কাওয়ালি সন্ধ্যা"]{display:none}';document.head.appendChild(st2);
