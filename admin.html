@@ -17,7 +17,7 @@ $('authBtn').onclick=async()=>{try{await api(mode,{password:$('pw').value});open
 async function openPanel(){$('authCard').style.display='none';$('panel').style.display='block';const d=await api('content');for(const k of['ticker','result','heroTitle','heroSub','aboutText','email','whatsapp','facebook'])if(d.content[k])$(k).value=d.content[k];
 $('imgs').innerHTML=d.images.map(i=>'<div class="item"><img class="thumb" src="/api/image?id='+i.id+'"> '+(i.caption||'')+' <button onclick="del(\'image\','+i.id+')">মুছুন</button></div>').join('');
 $('vids').innerHTML=d.videos.map(v=>'<div class="item">'+v.url+' <button onclick="del(\'video\','+v.id+')">মুছুন</button></div>').join('');
-const m=await api('messages');$('msgs').innerHTML=m.messages.length?m.messages.map(x=>'<div class="item"><b>'+x.name+'</b> '+(x.mobile||'')+'<br>'+x.message+'<br><small>'+new Date(x.created).toLocaleString('bn-BD')+'</small> <button onclick="del(\'message\','+x.id+')">মুছুন</button></div>').join(''):'এখনো কোনো জমা পড়েনি।'}
+const m=await api('messages',{});$('msgs').innerHTML=m.messages.length?m.messages.map(x=>'<div class="item"><b>'+x.name+'</b> '+(x.mobile||'')+'<br>'+x.message+'<br><small>'+new Date(x.created).toLocaleString('bn-BD')+'</small> <button onclick="del(\'message\','+x.id+')">মুছুন</button></div>').join(''):'এখনো কোনো জমা পড়েনি।'}
 async function del(t,id){if(!confirm('মুছে ফেলবেন?'))return;await api('delete',{type:t,id});show('✅ মুছে ফেলা হয়েছে');openPanel()}
 $('saveBtn').onclick=async()=>{const b={};for(const k of['ticker','result','heroTitle','heroSub','aboutText','email','whatsapp','facebook'])b[k]=$(k).value;try{await api('save',b);show('✅ সংরক্ষণ হয়েছে — সাইটে এখনই দেখাবে')}catch(e){show('❌ '+e.message)}};
 $('upBtn').onclick=()=>{const f=$('file').files[0];if(!f)return show('আগে ছবি বাছুন');const img=new Image();img.onload=async()=>{const c=document.createElement('canvas');const s=Math.min(1,1280/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.82).split(',')[1];try{await api('upload',{kind:$('kind').value,caption:$('caption').value,data});show('✅ ছবি আপলোড হয়েছে');openPanel()}catch(e){show('❌ '+e.message)}};img.src=URL.createObjectURL(f)};
@@ -25,3 +25,5 @@ $('vidBtn').onclick=async()=>{try{await api('video',{url:$('video').value});show
 $('logoutBtn').onclick=async()=>{await api('logout',{});location.reload()};
 load().catch(e=>show('❌ '+e.message));
 </script></body></html>
+
+<script>const rb=document.createElement('button');rb.className='red';rb.textContent='পাসওয়ার্ড রিসেট (নতুন করে ঠিক করতে হবে)';rb.onclick=async()=>{if(!confirm('পাসওয়ার্ড রিসেট করবেন?'))return;await api('reset',{});location.reload()};document.getElementById('logoutBtn').after(rb);</script>
