@@ -27,3 +27,5 @@ load().catch(e=>show('❌ '+e.message));
 </script></body></html>
 
 <script>const rb=document.createElement('button');rb.className='red';rb.textContent='পাসওয়ার্ড রিসেট (নতুন করে ঠিক করতে হবে)';rb.onclick=async()=>{if(!confirm('পাসওয়ার্ড রিসেট করবেন?'))return;await api('reset',{});location.reload()};document.getElementById('logoutBtn').after(rb);</script>
+
+<script>const pwEl=document.getElementById('pw');const wrap=document.createElement('div');wrap.style.cssText='position:relative';pwEl.parentNode.insertBefore(wrap,pwEl);wrap.appendChild(pwEl);pwEl.style.paddingRight='56px';const eye=document.createElement('button');eye.type='button';eye.textContent='👁️';eye.setAttribute('aria-label','পাসওয়ার্ড দেখুন/লুকান');eye.title='পাসওয়ার্ড দেখুন/লুকান';eye.style.cssText='position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;margin:0;padding:0;background:transparent;color:#123c63;font-size:1.35rem;border-radius:50%';eye.onclick=()=>{const show=pwEl.type==='password';pwEl.type=show?'text':'password';eye.textContent=show?'🙈':'👁️';pwEl.focus()};wrap.appendChild(eye);</script>
