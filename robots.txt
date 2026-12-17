@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://romai-para.pages.dev/sitemap.xml
+Sitemap: https://romaiparaporibar.pages.dev/sitemap.xml
