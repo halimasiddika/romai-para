@@ -54,3 +54,5 @@ if(foot){const fb2=foot.querySelector('form');if(fb2){const old=fb2.onsubmit;fb2
 try{if(!navigator.webdriver){let vid=localStorage.getItem('rp_vid');if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('rp_vid',vid)}fetch('/api/visit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({page:pg||'index',vid}),keepalive:true}).catch(()=>{})}}catch(e){}
 
 if(foot){const al=document.createElement('a');al.href='/admin.html';al.dataset.en='🔐 Admin Login';al.textContent=en?'🔐 Admin Login':'🔐 এডমিন লগইন';al.style.cssText='display:inline-block;margin-top:14px;background:#ffffff22;color:#fff;font-weight:700;text-decoration:none;padding:9px 20px;border-radius:99px;border:1px solid #ffffff55;font-size:.92rem';foot.appendChild(al)}
+
+if(foot){const al2=foot.querySelector('a[href="/admin.html"]');if(al2)al2.dataset.bn='🔐 এডমিন লগইন'}
