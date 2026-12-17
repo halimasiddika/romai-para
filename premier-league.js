@@ -19,3 +19,4 @@ var host=document.getElementById('premier-league');if(host)host.appendChild(box)
 })();
 var st=document.createElement('style');st.textContent='.vwrap{max-width:560px;margin:0 auto 18px}.vwrap video{height:auto!important;border-radius:14px}.vwrap iframe{display:none}';document.head.appendChild(st);
 var st2=document.createElement('style');st2.textContent='iframe[title="কাওয়ালি সন্ধ্যা"]{display:none}';document.head.appendChild(st2);
+var st3=document.createElement('style');st3.textContent='#premier-league{max-width:1100px;margin:0 auto;padding:0 20px;box-sizing:border-box}img[src="29323_79_p84d.jpg"]{max-width:640px;margin:0 auto}';document.head.appendChild(st3);
