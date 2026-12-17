@@ -27,7 +27,7 @@ const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.cla
 let en=false;document.getElementById('lang').onclick=e=>{en=!en;document.querySelectorAll('[data-en]').forEach(el=>{if(!el.dataset.bn)el.dataset.bn=el.innerHTML;el.innerHTML=en?el.dataset.en:el.dataset.bn});e.target.textContent=en?'বাংলা':'English';document.documentElement.lang=en?'en':'bn'};
 const map=L.map('map',{scrollWheelZoom:false}).setView([21.8095,91.8485],15);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri World Imagery',maxZoom:18}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{attribution:'OpenStreetMap CARTO',maxZoom:18}).addTo(map);
+
 L.polygon([[21.8135,91.844],[21.8145,91.849],[21.812,91.8535],[21.8075,91.8545],[21.8035,91.851],[21.8025,91.8455],[21.8055,91.842]],{color:'#ffd23f',weight:4,dashArray:'10 7',fillColor:'#ffd23f',fillOpacity:.14}).addTo(map).bindTooltip('রোমাই পাড়া — আনুমানিক সীমানা',{permanent:true,direction:'center',className:'lbl'});
 [[21.80685,91.84728,'🕌 রোমাই পাড়া জামে মসজিদ'],[21.8155,91.8505,'🛒 বড়ঘোপ বাজার (আনুমানিক)'],[21.809,91.85,'🏫 প্রাথমিক বিদ্যালয় (আনুমানিক)'],[21.8078,91.8492,'🏥 গণস্বাস্থ্য কেন্দ্র (আনুমানিক)'],[21.8105,91.846,'⚽ খেলার মাঠ (আনুমানিক)']].forEach(p=>L.marker([p[0],p[1]]).addTo(map).bindTooltip(p[2],{permanent:true,direction:'top',className:'lbl'}));
 </script></body></html>
