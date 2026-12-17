@@ -1,0 +1,6 @@
+/script.js
+  Cache-Control: no-cache
+/style.css
+  Cache-Control: no-cache
+/*.html
+  Cache-Control: no-cache
