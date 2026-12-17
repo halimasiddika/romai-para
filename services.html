@@ -22,3 +22,11 @@ document.getElementById('chatBtn').onclick=()=>{chat.classList.toggle('open');if
 document.getElementById('chatX').onclick=()=>chat.classList.remove('open');
 document.getElementById('chatSend').onclick=send;inp.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
 </script>
+
+<script>
+const norm=s=>s.toLowerCase().replace(/[\s\-_,.।'"()\/]+/g,'');
+const lev=(a,b)=>{const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]};
+function findSvc(v){const n=norm(v);let f=S.filter(s=>norm(s[1]).includes(n)||norm(s[2]).includes(n)||n.includes(norm(s[1])));if(f.length)return f;const toks=v.split(/\s+/).map(norm).filter(t=>t.length>1);f=S.filter(s=>toks.some(t=>norm(s[1]).includes(t)));if(f.length)return f;return S.map(s=>[lev(n,norm(s[1])),s]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])}
+send=function(){const v=inp.value.trim();if(!v)return;inp.value='';add(v,1);if(!svc){const f=findSvc(v);if(f.length===1)pick(f[0]);else{add('এই সেবাগুলোর মধ্যে কোনটি? নিচে চাপ দিন 👇');opts(f)}return}data[Q[step][0]]=v;step++;if(step<Q.length)add(Q[step][1]);else summary()};
+document.getElementById('chatSend').onclick=send;
+</script>
