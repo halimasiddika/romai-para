@@ -15,3 +15,60 @@ h1.page,h2{color:#000}h1.page:before,h2:before{width:110px;height:7px;background
 footer{background:#000;color:#dbeafe;border-top:5px solid var(--blue)}.lbl{background:var(--deep)}.vid{background:#0a233c}.vid a{color:#9cc8f2}
 .svc a{border-left-color:var(--blue)!important}.svc a:hover{background:var(--blue)!important}
 @media(max-width:900px){.links{background:#fff}} /* Stat cards: number, label and source inside one card */ .grid:has(>.card>.stat){grid-template-columns:repeat(4,1fr);gap:16px} .card:has(>.stat){background:#fff;text-align:center;padding:20px 12px 16px;border-top:5px solid var(--blue);border-radius:50% 50% 18px 18px/24px 24px 18px 18px;box-sizing:border-box} .card>.stat{background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;font-size:1.9rem;font-weight:700;color:var(--blue);line-height:1.3;text-align:center} .card:has(>.stat)>h3{margin:6px 0 4px;font-size:1.05rem;text-align:center} .card:has(>.stat)>p{margin:0;font-size:.82rem;color:#5b6b7a;text-align:center;line-height:1.55;overflow-wrap:break-word} .card:has(>.stat) .more{display:inline-block;margin-top:8px;font-size:.85rem;font-weight:700;color:var(--blue)} a.card:has(>.stat){text-decoration:none;color:inherit;display:block} @media(max-width:700px){.grid:has(>.card>.stat){grid-template-columns:repeat(2,1fr);gap:12px}.card:has(>.stat){padding:16px 8px 14px}.card>.stat{font-size:1.65rem}}
+
+
+/* হোমপেজের বাটন ও শিক্ষা পেজ */
+.home-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:26px auto 0}
+.home-btn{margin:0;border:0;font:inherit;font-weight:700;cursor:pointer;text-align:center;padding:14px 10px}
+.home-btn.on{background:var(--blue);color:#fff}
+.home-panel{max-width:560px;margin:14px auto 0;background:rgba(255,255,255,.96);border-radius:18px;padding:10px;text-align:left;box-shadow:0 12px 32px #0005}
+.home-panel a{display:block;color:#111;text-decoration:none;font-weight:700;padding:12px 14px;border-radius:12px}
+.home-panel a:hover{background:var(--sky);color:var(--deep)}
+.edu-wrap{padding-top:130px}
+.edu-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 18px}
+.edu-topbtn{font:inherit;font-weight:700;font-size:1.05rem;background:#fff;color:var(--deep);border:2px solid var(--blue);border-radius:16px;padding:16px 10px;cursor:pointer;box-shadow:0 6px 18px #2f6fb822}
+.edu-topbtn.on{background:var(--blue);color:#fff}
+.edu-panel{background:#fff;border:2px solid var(--sky);border-radius:18px;padding:18px;margin-bottom:22px;box-shadow:0 8px 24px #2f6fb81a}
+.edu-panel h3{color:var(--deep);margin-bottom:10px}
+.edu-note{color:#3d4a57;margin:8px 0}
+.edu-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--sky);color:#111;text-decoration:none;font-weight:700;padding:13px 16px;border-radius:12px;margin:8px 0}
+.edu-row b{color:var(--blue);white-space:nowrap}
+.edu-card{background:#f7fbff;border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;margin:12px 0}
+.edu-card h4{color:var(--deep);margin-bottom:6px}
+.edu-card p{margin:6px 0}
+.edu-card a{color:var(--blue);font-weight:700}
+.edu-search{margin:6px 0 16px}
+.edu-search input{width:100%;font:inherit;padding:13px 16px;border:2px solid var(--blue);border-radius:99px;background:#fff}
+.edu-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.edu-tab{font:inherit;font-weight:700;background:#fff;color:var(--deep);border:2px solid var(--blue);border-radius:14px;padding:11px 4px;cursor:pointer}
+.edu-tab.on{background:var(--blue);color:#fff}
+.edu-subtabs{display:flex;gap:8px;margin-bottom:12px}
+.edu-subtabs button{flex:1;font:inherit;font-weight:700;background:var(--sky);color:var(--deep);border:0;border-radius:99px;padding:10px;cursor:pointer}
+.edu-subtabs button.on{background:var(--deep);color:#fff}
+.edu-classes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.edu-classes button{font:inherit;font-weight:600;background:#fff;border:2px solid #c9ddef;color:#111;border-radius:99px;padding:6px 16px;cursor:pointer}
+.edu-classes button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.edu-book{background:#fff;border-radius:12px;box-shadow:0 4px 14px #2f6fb81a;margin:8px 0;padding:4px 12px}
+.edu-bookrow{display:flex;align-items:center;gap:8px;padding:8px 0}
+.edu-bookrow+.edu-bookrow{border-top:1px dashed #d5e5f2}
+.edu-bookname{flex:1;font-weight:600;line-height:1.4}
+.edu-mini{font:inherit;font-size:.9rem;font-weight:700;background:var(--sky);color:var(--deep);border:0;border-radius:99px;padding:6px 14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.edu-mini.primary{background:var(--blue);color:#fff}
+.edu-mini.alt{background:#fff;border:1px solid #c9ddef}
+.edu-nolink{color:#5b6b7a;font-size:.9rem;white-space:nowrap}
+.edu-srcrow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;box-shadow:0 4px 14px #2f6fb81a;margin:8px 0;padding:12px}
+.edu-srcname{flex:1;line-height:1.4}
+.edu-srcname small{display:block;color:#5b6b7a}
+.edu-tag{font-size:.8rem;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.edu-tag.green{background:#dcf2e3;color:#146c2e}
+.edu-tag.yellow{background:#fdf0c8;color:#7a5b00}
+.edu-viewer{position:fixed;inset:0;z-index:2000;background:#fff;display:flex;flex-direction:column}
+.edu-viewer-bar{display:flex;align-items:center;gap:8px;background:var(--deep);color:#fff;padding:8px 10px}
+.edu-viewer-bar button,.edu-viewer-bar a{font:inherit;font-size:.9rem;font-weight:700;background:#fff;color:var(--deep);border:0;border-radius:99px;padding:6px 14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.edu-viewer-bar span{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edu-viewer iframe{flex:1;width:100%;border:0}
+.edu-viewer-msg{text-align:center;color:#5b6b7a;font-size:.9rem;padding:6px}
+@media(max-width:520px){.edu-tabs{grid-template-columns:1fr 1fr}.edu-viewer-bar span{display:none}}
+
+.edu-viewer[hidden],.edu-panel[hidden],.home-panel[hidden]{display:none!important}
+@media(max-width:520px){.edu-mini{padding:5px 10px;font-size:.85rem}.edu-bookname{font-size:.95rem}.edu-book{padding:2px 10px}}
