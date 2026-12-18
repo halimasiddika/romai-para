@@ -56,3 +56,8 @@ try{{let vid=localStorage.getItem('rp_vid');if(!vid){vid=Math.random().toString(
 if(foot){const al=document.createElement('a');al.href='/admin.html';al.dataset.en='🔐 Admin Login';al.textContent=en?'🔐 Admin Login':'🔐 এডমিন লগইন';al.style.cssText='display:inline-block;margin-top:14px;background:#ffffff22;color:#fff;font-weight:700;text-decoration:none;padding:9px 20px;border-radius:99px;border:1px solid #ffffff55;font-size:.92rem';/* admin button intentionally not added to the public footer */}
 
 /* (admin footer label removed with the button above) */
+
+/* Emergency, weather and notice menu links on every page (2026-12-18) */
+(function(){const links=document.querySelector('.links');if(links&&!links.querySelector('a[href="emergency.html"]')){const contact=[...links.querySelectorAll('a')].find(a=>a.getAttribute('href')==='contact.html');[['emergency.html','🚨 জরুরি নম্বর','Emergency Numbers'],['weather.html','🌦️ আবহাওয়া ও নৌকা সতর্কতা','Weather and Boat Warning'],['notice.html','📢 নোটিশ বোর্ড','Notice Board']].forEach(x=>{const a=document.createElement('a');a.href=x[0];a.textContent=x[1];a.dataset.en=x[2];if(contact)contact.before(a);else links.appendChild(a);});if(typeof en!=='undefined'&&en&&typeof apply==='function')apply();}})();
+/* Keep emergency numbers as real tel: links */
+(function(){const bn='০১২৩৪৫৬৭৮৯';document.querySelectorAll('.em-num,.wx-note a[href^="https://wa.me/"]').forEach(a=>{let n=a.textContent.replace(/[০-৯]/g,d=>bn.indexOf(d)).replace(/[^0-9]/g,'');if(n){if(n.length===9&&n.startsWith('0'))n='+88'+n;a.href='tel:'+n;a.removeAttribute('target');}});})();
